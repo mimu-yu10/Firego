@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate updates the development toolchain and tools in mise.toml, and the GitHub Actions. Dependabot (.github/dependabot.yml) updates the Go module dependencies, so the gomod manager is not enabled here. go.mod's go directive is the minimum Go version for library users and is changed by hand.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "enabledManagers": ["mise", "github-actions"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 9am on monday"],
+  "minimumReleaseAge": "4 days",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Update the GitHub Actions in one PR, keeping each commit SHA and its version comment together",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+# Dependabot updates the Go module dependencies (the libraries in go.mod).
+# The development toolchain and tools in mise.toml, and the GitHub Actions, are
+# updated by Renovate (renovate.json), so they are not listed here.
 # See https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
 version: 2
 updates:
@@ -6,9 +9,13 @@ updates:
     schedule:
       interval: weekly
       day: monday
-
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # Propose only versions published at least 4 days ago, the same as
+    # Renovate's minimumReleaseAge.
+    cooldown:
+      default-days: 4
+    # Update the modules together in one PR a week instead of one PR each.
+    groups:
+      go-modules:
+        update-types: [minor, patch]
