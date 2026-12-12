@@ -8,30 +8,29 @@ on:
 permissions:
   contents: read
 
-env:
-  MAGE_VERSION: v1.17.2
-
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache: true
+      # Installs the tools pinned in mise.toml (Go, golangci-lint) and caches them.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
 
-      - name: Install mage
-        run: |
-          go install github.com/magefile/mage@${{ env.MAGE_VERSION }}
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      # mise-action caches only the tools, so cache Go's modules and build output here.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: ${{ runner.os }}-go-${{ hashFiles('mise.toml', 'go.sum') }}
+          restore-keys: ${{ runner.os }}-go-
 
       - name: Lint
-        run: mage lint
+        run: mise run lint
 
       - name: Build
-        run: mage build
+        run: mise run build
 
       - name: Test
-        run: mage test
+        run: mise run test

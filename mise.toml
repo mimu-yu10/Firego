@@ -1,0 +1,29 @@
+# Tool versions and development tasks. CI installs the same versions through
+# jdx/mise-action (.github/workflows/ci.yml), so local runs and CI match.
+
+[tools]
+# The toolchain for development and CI. This is separate from go.mod's `go`
+# directive, which is the minimum Go version the library requires of its users.
+go = "1.27.5"
+golangci-lint = "2.16.0"
+
+[env]
+# Use only the Go pinned above. Without this, the go command downloads a newer
+# toolchain on its own when go.mod requires one, bypassing mise.
+GOTOOLCHAIN = "local"
+
+[tasks.lint]
+description = "Run golangci-lint against the whole module"
+run = "golangci-lint run ./..."
+
+[tasks.build]
+description = "Compile every package in the module"
+run = "go build ./..."
+
+[tasks.test]
+description = "Run the test suite with the race detector enabled"
+run = "go test -race ./..."
+
+[tasks.ci]
+description = "Run lint, build, and test (the same checks as CI)"
+depends = ["lint", "build", "test"]

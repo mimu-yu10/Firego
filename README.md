@@ -145,16 +145,17 @@ err = firego.RunTransaction(ctx, client, func(ctx context.Context, tx *firego.Tx
 
 ## Development
 
-CI tasks (lint, build, test) run through [mage](https://magefile.org). No local mage install is required — invoke it via `go run`:
+The Go toolchain, golangci-lint, and the development tasks are managed by [mise](https://mise.jdx.dev). `mise.toml` pins the tool versions, and CI installs the same versions through [mise-action](https://github.com/jdx/mise-action).
 
 ```bash
-go run github.com/magefile/mage@v1.17.2 lint   # golangci-lint
-go run github.com/magefile/mage@v1.17.2 build  # go build ./...
-go run github.com/magefile/mage@v1.17.2 test   # go test -race ./...
-go run github.com/magefile/mage@v1.17.2 ci     # runs all three
+mise install    # install the pinned Go and golangci-lint
+mise run lint   # golangci-lint run ./...
+mise run build  # go build ./...
+mise run test   # go test -race ./...
+mise run ci     # runs all three, in parallel
 ```
 
-If you have mage installed (`go install github.com/magefile/mage@latest`), the same targets are available as `mage lint`, `mage build`, `mage test`, and `mage ci`.
+The Go pinned in `mise.toml` is the toolchain for development and CI; the minimum Go version for library users is the `go` directive in `go.mod`. `mise.toml` also sets `GOTOOLCHAIN=local`, so the go command uses only the pinned Go instead of downloading another toolchain. For personal overrides, use a `mise.local.toml` (ignored by git).
 
 ## License
 
