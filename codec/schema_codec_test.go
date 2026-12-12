@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mimu-y10/firego/internal/metadata"
+	"github.com/mimu-yu10/firego/internal/metadata"
 )
 
 type testModel struct {

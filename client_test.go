@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"cloud.google.com/go/firestore"
-	"github.com/mimu-y10/firego/schema"
+	"github.com/mimu-yu10/firego/schema"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mimu-y10/firego/schema"
+	"github.com/mimu-yu10/firego/schema"
 )
 
 type testUser struct {

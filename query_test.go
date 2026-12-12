@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/mimu-y10/firego/query"
+	"github.com/mimu-yu10/firego/query"
 )
 
 func TestWhereFiltersAndDecodes(t *testing.T) {

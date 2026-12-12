@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/mimu-y10/firego/schema"
+	"github.com/mimu-yu10/firego/schema"
 )
 
 // Parse creates schema metadata for model T and the given collection.

@@ -5,7 +5,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mimu-y10/firego/schema"
+	"github.com/mimu-yu10/firego/schema"
 )
 
 func TestGetCachesSchema(t *testing.T) {

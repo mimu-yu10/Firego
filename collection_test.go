@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/firestore"
-	"github.com/mimu-y10/firego/codec"
-	"github.com/mimu-y10/firego/internal/metadata"
-	"github.com/mimu-y10/firego/query"
+	"github.com/mimu-yu10/firego/codec"
+	"github.com/mimu-yu10/firego/internal/metadata"
+	"github.com/mimu-yu10/firego/query"
 )
 
 type testUser struct {
