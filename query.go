@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/mimu-y10/firego/query"
+	"github.com/mimu-yu10/firego/query"
 )
 
 // ErrUnknownField is returned by (*Query[T]).Documents when a Where call

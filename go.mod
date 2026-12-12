@@ -1,4 +1,4 @@
-module github.com/mimu-y10/firego
+module github.com/mimu-yu10/firego
 
 go 1.26.0
 

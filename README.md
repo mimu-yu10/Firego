@@ -19,7 +19,7 @@ Firego's goal is to move that bookkeeping into the library so application code o
 ## Installation
 
 ```bash
-go get github.com/mimu-y10/firego
+go get github.com/mimu-yu10/firego
 ```
 
 Requires Go 1.26 or later.

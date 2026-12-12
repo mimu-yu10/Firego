@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"cloud.google.com/go/firestore"
-	"github.com/mimu-y10/firego/codec"
-	"github.com/mimu-y10/firego/query"
-	"github.com/mimu-y10/firego/schema"
+	"github.com/mimu-yu10/firego/codec"
+	"github.com/mimu-yu10/firego/query"
+	"github.com/mimu-yu10/firego/schema"
 )
 
 // ErrNoIDField is returned by (*CollectionRef[T]).Set when the model has no

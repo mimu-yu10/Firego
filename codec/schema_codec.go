@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/mimu-y10/firego/schema"
+	"github.com/mimu-yu10/firego/schema"
 )
 
 // schemaCodec implements Codec using field metadata from a schema.Schema.

@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"cloud.google.com/go/firestore"
-	"github.com/mimu-y10/firego/codec"
-	"github.com/mimu-y10/firego/internal/metadata"
+	"github.com/mimu-yu10/firego/codec"
+	"github.com/mimu-yu10/firego/internal/metadata"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
